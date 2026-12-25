@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="daylight">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>Solora Spatial — Liquid Glass 3D Smart Home &amp; Solar OS | Setifis Tech</title>
+    <meta
+      name="description"
+      content="Interactive 3D isometric smart villa digital twin with adaptive Daylight & Evening Liquid Glass UI, tactile climate dial, and live solar-to-EV telemetry by Setifis Tech."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Top Bar -->
+      <header class="topbar glass">
+        <div class="brand-group">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span class="brand-name">Solora</span>
+            <span class="brand-tag">SPATIAL OS</span>
+          </div>
+          <span class="live-pill" id="grid-status-pill">
+            <span class="live-dot"></span>
+            <span id="grid-status-text">Net Export +4.2 kW</span>
+          </span>
+        </div>
+
+        <!-- Adaptive Scene Switcher -->
+        <div class="scene-bar" role="group" aria-label="Home scenes">
+          <button class="scene-btn active" data-scene="daylight" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" />
+            </svg>
+            <span>Daylight</span>
+          </button>
+          <button class="scene-btn" data-scene="focus" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            <span>Focus</span>
+          </button>
+          <button class="scene-btn" data-scene="evening" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span>Evening</span>
+          </button>
+          <button class="scene-btn" data-scene="eco" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+            <span>Eco</span>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <div class="battery-chip" title="Home Battery Storage">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="7" width="16" height="10" rx="2" /><line x1="22" y1="11" x2="22" y2="13" />
+            </svg>
+            <span id="battery-pct">94%</span>
+          </div>
+          <a class="studio-pill" href="https://setifistech.com" target="_blank" rel="noopener noreferrer">
+            Setifis Tech ↗
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Split Workspace -->
+      <main class="main-grid">
+        <!-- Left: 3D Isometric Villa Digital Twin -->
+        <section class="villa-stage glass" aria-label="3D Smart Villa Floorplan">
+          <div class="stage-top">
+            <div>
+              <p class="eyebrow">DIGITAL TWIN · VILLA 04</p>
+              <h1>Spatial Home &amp; Solar OS.</h1>
+            </div>
+            <div class="weather-badge">
+              <span class="weather-temp">24°C</span>
+              <span class="weather-sub" id="sky-label">Clear Sun · 940 W/m²</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="villa-canvas-wrap">
+            <canvas id="villa-canvas"></canvas>
+
+            <!-- Floating Room Telemetry Toast -->
+            <div class="scene-toast" id="scene-toast" role="status" aria-live="polite">
+              <span class="toast-dot"></span>
+              <span id="scene-toast-text">Evening Glow active · Warm 2700K</span>
+            </div>
+
+            <!-- Live Power Flow Floating Pills -->
+            <div class="energy-hud">
+              <div class="hud-metric">
+                <span class="hud-k">SOLAR ROOF</span>
+                <span class="hud-v solar" id="hud-solar">6.8 kW</span>
+              </div>
+              <div class="hud-sep"></div>
+              <div class="hud-metric">
+                <span class="hud-k">HOME LOAD</span>
+                <span class="hud-v" id="hud-home">2.6 kW</span>
+              </div>
+              <div class="hud-sep"></div>
+              <div class="hud-metric">
+                <span class="hud-k">EV BAY</span>
+                <span class="hud-v ev" id="hud-ev">3.4 kW</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Room Focus & Quick Light/EV Controls -->
+          <div class="room-dock" role="group" aria-label="Room controls">
+            <button class="room-pill active" data-room="living" type="button">
+              <span class="room-dot"></span>
+              <span class="room-name">Living</span>
+              <span class="room-state" id="state-living">ON</span>
+            </button>
+            <button class="room-pill" data-room="kitchen" type="button">
+              <span class="room-dot"></span>
+              <span class="room-name">Kitchen</span>
+              <span class="room-state" id="state-kitchen">ON</span>
+            </button>
+            <button class="room-pill" data-room="bedroom" type="button">
+              <span class="room-dot"></span>
+              <span class="room-name">Suite</span>
+              <span class="room-state" id="state-bedroom">OFF</span>
+            </button>
+            <button class="room-pill" data-room="garage" type="button">
+              <span class="room-dot"></span>
+              <span class="room-name">EV Bay</span>
+              <span class="room-state" id="state-garage">3.4 kW</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right: Climate Dial, Device Toggles, Live Energy Curve -->
+        <section class="controls-col" aria-label="Climate and Energy Controls">
+          <!-- Tactile Rotary Climate Dial -->
+          <div class="panel glass climate-card">
+            <div class="panel-head">
+              <div>
+                <span class="label-caps">CLIMATE ZONE</span>
+                <div class="climate-room-title" id="climate-room-label">Living Lounge</div>
+              </div>
+              <span class="mode-tag" id="climate-mode-tag">Optimal</span>
+            </div>
+
+            <div class="dial-row">
+              <div class="dial-shell" id="thermostat-dial" role="slider" tabindex="0" aria-label="Target temperature" aria-valuemin="17" aria-valuemax="26" aria-valuenow="21.5">
+                <svg class="dial-svg" viewBox="0 0 180 180" aria-hidden="true">
+                  <circle class="dial-track" cx="90" cy="90" r="72" />
+                  <circle class="dial-progress" id="dial-arc" cx="90" cy="90" r="72" />
+                </svg>
+                <div class="dial-center">
+                  <span class="dial-sub">TARGET</span>
+                  <span class="dial-val" id="temp-display">21.5°</span>
+                  <span class="dial-hum">44% RH</span>
+                </div>
+              </div>
+
+              <div class="dial-side">
+                <div class="stepper-row">
+                  <button class="step-btn" id="temp-down" type="button" aria-label="Decrease temperature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                  </button>
+                  <button class="step-btn" id="temp-up" type="button" aria-label="Increase temperature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                  </button>
+                </div>
+
+                <div class="mini-toggles">
+                  <button class="toggle-tile active" id="toggle-light-btn" type="button" aria-pressed="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+                      <path d="M9 18h6M10 22h4" />
+                    </svg>
+                    <span>Room Lamp</span>
+                  </button>
+                  <button class="toggle-tile active" id="toggle-ev-btn" type="button" aria-pressed="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                    <span>EV Boost</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Solar vs Load Streaming Area Telemetry -->
+          <div class="panel glass chart-card">
+            <div class="panel-head">
+              <div>
+                <span class="label-caps">SOLAR TELEMETRY</span>
+                <div class="chart-summary">
+                  <span class="chart-big" id="self-powered-pct">96%</span>
+                  <span class="chart-sub">Self-Powered Today</span>
+                </div>
+              </div>
+              <button class="pause-btn" id="pause-telemetry-btn" type="button" aria-pressed="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" />
+                </svg>
+                <span id="pause-label">Live</span>
+              </button>
+            </div>
+
+            <div class="chart-box">
+              <canvas id="energy-chart"></canvas>
+            </div>
+
+            <div class="chart-legend">
+              <span class="leg-item"><span class="leg-swatch leg-solar"></span>Solar Yield</span>
+              <span class="leg-item"><span class="leg-swatch leg-load"></span>Home Load</span>
+              <span class="leg-right" id="savings-display">+$11.40 saved</span>
+            </div>
+          </div>
+
+          <!-- Quick Security & Air Strip -->
+          <div class="panel glass status-strip">
+            <div class="strip-item">
+              <div class="strip-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                </svg>
+              </div>
+              <div>
+                <div class="strip-k">Perimeter</div>
+                <div class="strip-v" id="security-val">Armed · All Clear</div>
+              </div>
+            </div>
+            <div class="strip-div"></div>
+            <div class="strip-item">
+              <div class="strip-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2" />
+                </svg>
+              </div>
+              <div>
+                <div class="strip-k">Air Quality</div>
+                <div class="strip-v">AQI 14 · Fresh</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bottom-caption">
+        <span>SOUND ON FOR THE FULL EXPERIENCE</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

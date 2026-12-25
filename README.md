@@ -13,6 +13,8 @@ High-craft interactive **Desktop + Mobile** web apps, 3D WebGL experiences, Fint
 | :-: | :--- | :--- | :---: | :---: | :---: |
 | **01** | **Nova Pay 3D** — Interactive Metal Fintech Card & Treasury Terminal | Three.js · WebGL · Vite · Vanilla CSS | `"fintech"` | [Live Site ↗](https://setifis-nova-pay-3d.vercel.app) | [`01-nova-pay-3d`](./01-nova-pay-3d) |
 
+| **02** | **Solora Spatial — Liquid Glass 3D Smart Home & Solar OS** | Liquid Glass · 3D Digital Twin · IoT + Solar | `"smart"` | [Live Site ↗](https://setifis-solora-smart-home.vercel.app) | [`02-solora-smart-home`](./02-solora-smart-home) |
+
 ---
 
 ## Need a Custom Mobile App, SaaS Platform, or High-Converting Website?
