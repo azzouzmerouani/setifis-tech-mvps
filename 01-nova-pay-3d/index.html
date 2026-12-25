@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>Nova Pay 3D — Interactive Metal Card &amp; Treasury Terminal | Setifis Tech</title>
+    <meta
+      name="description"
+      content="Interactive 3D WebGL metallic fintech card vault, multi-currency treasury, and instant QR settlement engine built by Setifis Tech."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Top Navigation -->
+      <header class="topbar">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4 18V6L12 14L20 6V18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">NOVA</span>
+            <span class="brand-sub">TREASURY</span>
+          </div>
+          <span class="status-chip">
+            <span class="status-dot"></span>
+            <span>99.99% · 14ms</span>
+          </span>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Workspace sections">
+          <button class="nav-tab active" data-view="vault" type="button">Card Vault</button>
+          <button class="nav-tab" data-view="transfers" type="button">Transfers</button>
+          <button class="nav-tab" id="open-qr-top" type="button">QR Pay</button>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="currency-switch" role="group" aria-label="Currency">
+            <button class="curr-btn active" data-curr="USD" type="button">USD</button>
+            <button class="curr-btn" data-curr="EUR" type="button">EUR</button>
+            <button class="curr-btn" data-curr="GBP" type="button">GBP</button>
+          </div>
+          <a
+            class="studio-link"
+            href="https://setifistech.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Setifis Tech ↗
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Responsive Split Stage -->
+      <main class="main-grid">
+        <!-- Left / Top: 3D WebGL Metal Card Stage -->
+        <section class="stage-column" aria-label="3D Interactive Metal Card">
+          <div class="stage-header">
+            <div>
+              <p class="eyebrow">METAL VIRTUAL VAULT</p>
+              <h1>Global Treasury, Forged in 3D.</h1>
+            </div>
+            <div class="stage-meta">
+              <span class="meta-label">CARD STATUS</span>
+              <span class="meta-val">Active · Contactless</span>
+            </div>
+          </div>
+
+          <div class="canvas-stage" id="card-stage">
+            <canvas id="webgl-canvas"></canvas>
+            <div class="stage-hint">Drag to rotate · Double-tap to flip</div>
+
+            <!-- Floating Toast Notification on Wire Settlement -->
+            <div class="settlement-toast" id="settlement-toast" role="status" aria-live="polite">
+              <span class="toast-check">✓</span>
+              <span id="toast-message">Settled $8,900.00 to Stripe Atlas in 14ms</span>
+            </div>
+          </div>
+
+          <!-- Finish Switcher & Quick 3D Actions -->
+          <div class="stage-controls">
+            <div class="finish-picker" role="group" aria-label="Card metal finish">
+              <button class="finish-btn active" data-finish="cobalt" type="button">
+                <span class="swatch swatch-cobalt"></span>
+                <span>Midnight Cobalt</span>
+              </button>
+              <button class="finish-btn" data-finish="obsidian" type="button">
+                <span class="swatch swatch-obsidian"></span>
+                <span>Obsidian Gold</span>
+              </button>
+              <button class="finish-btn" data-finish="glacier" type="button">
+                <span class="swatch swatch-glacier"></span>
+                <span>Glacier Silver</span>
+              </button>
+            </div>
+
+            <div class="card-actions">
+              <button class="action-btn" id="flip-card-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                  <path d="M16 16h5v5" />
+                </svg>
+                <span>Flip 3D</span>
+              </button>
+              <button class="action-btn action-btn-accent" id="open-qr-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2" />
+                </svg>
+                <span>QR Pay</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right / Bottom: Live Treasury & Instant Transfer Panel -->
+        <section class="panel-column" aria-label="Treasury Balance and Instant Transfers">
+          <!-- Balance Card -->
+          <div class="surface balance-card">
+            <div class="balance-top">
+              <span class="label-caps">AVAILABLE LIQUIDITY</span>
+              <span class="yield-badge">+4.85% APY</span>
+            </div>
+            <div class="balance-value" id="balance-display">$248,920.50</div>
+            <div class="balance-metrics">
+              <div class="metric-item">
+                <span class="metric-k">Monthly Volume</span>
+                <span class="metric-v" id="volume-display">$142,800</span>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-item">
+                <span class="metric-k">Settlement Rail</span>
+                <span class="metric-v">SEPA · FedNow</span>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-item">
+                <span class="metric-k">FX Markup</span>
+                <span class="metric-v">0.00%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant Wire Simulator -->
+          <div class="surface transfer-card">
+            <div class="section-row">
+              <span class="label-caps">INSTANT SETTLEMENT</span>
+              <span class="mono-subtle">ZERO FEE</span>
+            </div>
+
+            <div class="recipient-row" role="group" aria-label="Recipient">
+              <button class="recipient-pill active" data-recipient="Stripe Atlas" data-tag="SA" type="button">
+                <span class="rec-avatar">SA</span>
+                <span>Stripe Atlas</span>
+              </button>
+              <button class="recipient-pill" data-recipient="AWS Global" data-tag="AW" type="button">
+                <span class="rec-avatar">AW</span>
+                <span>AWS Global</span>
+              </button>
+              <button class="recipient-pill" data-recipient="Vercel Pro" data-tag="VC" type="button">
+                <span class="rec-avatar">VC</span>
+                <span>Vercel Pro</span>
+              </button>
+            </div>
+
+            <div class="amount-row" role="group" aria-label="Transfer amount">
+              <button class="amt-btn" data-amount="2450" type="button">$2,450</button>
+              <button class="amt-btn active" data-amount="8900" type="button">$8,900</button>
+              <button class="amt-btn" data-amount="24000" type="button">$24,000</button>
+            </div>
+
+            <button class="primary-cta" id="send-wire-btn" type="button">
+              <span>Send Instant Wire</span>
+              <span class="cta-amount" id="cta-amount">$8,900.00</span>
+            </button>
+          </div>
+
+          <!-- Live Ledger -->
+          <div class="surface ledger-card">
+            <div class="section-row">
+              <span class="label-caps">LIVE LEDGER</span>
+              <span class="mono-subtle">REAL-TIME</span>
+            </div>
+            <ul class="ledger-list" id="ledger-list"></ul>
+          </div>
+        </section>
+      </main>
+
+      <!-- Subtle bottom experience caption -->
+      <footer class="bottom-caption">
+        <span>SOUND ON FOR THE FULL EXPERIENCE</span>
+      </footer>
+
+      <!-- Dynamic QR Pay Modal -->
+      <div class="modal-backdrop" id="qr-modal" hidden>
+        <div class="qr-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+          <div class="qr-head">
+            <div>
+              <p class="eyebrow">DYNAMIC MERCHANT RAIL</p>
+              <h2 id="qr-title">Instant QR Settlement</h2>
+            </div>
+            <button class="close-btn" id="close-qr-btn" type="button" aria-label="Close QR modal">✕</button>
+          </div>
+          <div class="qr-box">
+            <div id="qr-matrix" class="qr-matrix" aria-hidden="true"></div>
+          </div>
+          <div class="qr-meta">
+            <div>
+              <span class="metric-k">MERCHANT</span>
+              <span class="metric-v">Setifis Tech Studio</span>
+            </div>
+            <div class="qr-amount-right">
+              <span class="metric-k">INVOICE</span>
+              <span class="metric-v mono" id="qr-invoice-amount">$8,900.00</span>
+            </div>
+          </div>
+          <button class="primary-cta" id="simulate-qr-btn" type="button">
+            Simulate Instant QR Capture
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

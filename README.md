@@ -1,2 +1,25 @@
-# setifis-tech-mvps
-Open-source interactive MVPs, 3D WebGL experiences, SaaS interfaces &amp; full-stack templates built by Setifis Tech (setifistech.com).
+# Setifis Tech — Open-Source Interactive MVPs
+
+High-craft interactive **Desktop + Mobile** web apps, 3D WebGL experiences, Fintech UIs, SaaS dashboards, and booking platforms built & open-sourced by **[Setifis Tech](https://setifistech.com)**.
+
+> **Live MVP Hub:** [setifis-mvps-hub.vercel.app](https://setifis-mvps-hub.vercel.app)  
+> **Follow our builds:** Instagram [`@setif_istech`](https://www.instagram.com/setif_istech/) · TikTok `@stifis.tech` · Facebook `Sétifis Tech`
+
+---
+
+## Published MVPs
+
+| # | Project | Stack | Keyword | Live Demo | Source |
+| :-: | :--- | :--- | :---: | :---: | :---: |
+| **01** | **Nova Pay 3D** — Interactive Metal Fintech Card & Treasury Terminal | Three.js · WebGL · Vite · Vanilla CSS | `"fintech"` | [Live Site ↗](https://setifis-nova-pay-3d.vercel.app) | [`01-nova-pay-3d`](./01-nova-pay-3d) |
+
+---
+
+## Need a Custom Mobile App, SaaS Platform, or High-Converting Website?
+
+**Setifis Tech** is a remote-first digital product studio (40+ shipped products across Fintech, Healthcare, SaaS, 3D WebGL, Flutter & React Native Mobile Apps).
+
+- **Website:** [setifistech.com](https://setifistech.com)
+- **Email:** contact@setifistech.com
+- **WhatsApp:** +213 673 27 35 07
+- **Response time:** Within 24 hours
