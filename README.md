@@ -15,6 +15,8 @@ High-craft interactive **Desktop + Mobile** web apps, 3D WebGL experiences, Fint
 
 | **02** | **Solora Spatial — Liquid Glass 3D Smart Home & Solar OS** | Liquid Glass · 3D Digital Twin · IoT + Solar | `"smart"` | [Live Site ↗](https://setifis-solora-smart-home.vercel.app) | [`02-solora-smart-home`](./02-solora-smart-home) |
 
+| **03** | **Kinetix 01 Chrome — 3D Luxury Sneaker Configurator** | 3D WebGL · Three.js · E-Commerce | `"chrome"` | [Live Site ↗](https://setifis-chrome-drop-3d.vercel.app) | [`03-chrome-drop-3d`](./03-chrome-drop-3d) |
+
 ---
 
 ## Need a Custom Mobile App, SaaS Platform, or High-Converting Website?

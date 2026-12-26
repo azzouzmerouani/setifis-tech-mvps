@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kinetix 01 Chrome — 3D Luxury Sneaker Configurator | Setifis Tech</title>
+    <meta
+      name="description"
+      content="Real-time Three.js 3D liquid-chrome luxury sneaker configurator with interactive exploded architecture, live PBR material morphing, and limited drop allocation. Built by Setifis Tech."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Top Editorial Bar -->
+      <header class="topbar">
+        <div class="brand-lockup">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 17.5L10.5 6.5L14.5 13L19.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+            <path d="M4 17.5H20" stroke="#A16207" stroke-width="1.8" />
+          </svg>
+          <span class="brand-name">KINETIX</span>
+          <span class="brand-edition">ATELIER 01</span>
+        </div>
+
+        <nav class="camera-nav" aria-label="Camera angles">
+          <button type="button" class="cam-btn active" data-cam="studio">3/4 Studio</button>
+          <button type="button" class="cam-btn" data-cam="profile">Side Profile</button>
+          <button type="button" class="cam-btn" data-cam="top">Top View</button>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="drop-stock" aria-live="polite">
+            <span class="stock-dot" aria-hidden="true"></span>
+            <span id="stock-count">047</span>
+            <span class="stock-total">/ 250 LEFT</span>
+          </div>
+          <button type="button" id="bag-btn" class="bag-btn" aria-label="Open reservation bag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 8h12l1 12H5L6 8Z" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+            <span class="bag-label">Bag</span>
+            <span id="bag-count" class="bag-badge">0</span>
+          </button>
+          <a class="studio-link" href="https://setifistech.com" target="_blank" rel="noopener noreferrer">
+            Setifis Tech
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H9M17 7V15" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Atelier Split Layout -->
+      <main class="workspace">
+        <!-- Interactive 3D Gallery Stage -->
+        <section class="stage-panel" aria-label="Interactive 3D Sneaker Viewer">
+          <div class="stage-watermark" aria-hidden="true">
+            <span class="wm-top">KINETIX</span>
+            <span class="wm-num">01</span>
+          </div>
+
+          <div class="stage-hud-top">
+            <div class="edition-pill">
+              <span class="edition-index" id="edition-index">NO. 01</span>
+              <span class="edition-sep">/</span>
+              <span id="edition-name">LIQUID MERCURY</span>
+            </div>
+            <div class="layer-status" id="layer-status">ASSEMBLED CHASSIS</div>
+          </div>
+
+          <div id="sneaker-canvas-wrap" class="canvas-wrap" role="img" aria-label="3D interactive Kinetix 01 Chrome sneaker"></div>
+
+          <!-- Architectural Layer Callouts (Visible in Exploded View) -->
+          <div id="explode-callouts" class="explode-callouts" aria-hidden="true">
+            <div class="callout-chip c-cage">
+              <span class="c-num">01</span>
+              <span class="c-txt">Liquid-Chrome Exo-Cage</span>
+            </div>
+            <div class="callout-chip c-carbon">
+              <span class="c-num">02</span>
+              <span class="c-txt">Forged Carbon Shank</span>
+            </div>
+            <div class="callout-chip c-sole">
+              <span class="c-num">03</span>
+              <span class="c-txt">Optical Air Midsole</span>
+            </div>
+          </div>
+
+          <!-- Toast Notification -->
+          <div id="stage-toast" class="stage-toast" role="status" aria-live="polite"></div>
+
+          <!-- Bottom Floating Glass Control Dock -->
+          <div class="stage-dock">
+            <button type="button" id="explode-btn" class="dock-explode-btn" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 3L3 8l9 5 9-5-9-5Z" />
+                <path d="M3 13l9 5 9-5" />
+                <path d="M3 18l9 5 9-5" />
+              </svg>
+              <span id="explode-btn-text">Explode Layers</span>
+            </button>
+
+            <div class="dock-cams" aria-label="Mobile camera angles">
+              <button type="button" class="dock-cam-btn active" data-cam="studio">3/4</button>
+              <button type="button" class="dock-cam-btn" data-cam="profile">Side</button>
+              <button type="button" class="dock-cam-btn" data-cam="top">Top</button>
+            </div>
+
+            <div class="orbit-hint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7" />
+                <path d="M3 4v4h4" />
+              </svg>
+              <span>Drag to Orbit</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Editorial Configurator Panel -->
+        <aside class="config-panel" aria-label="Sneaker Configuration">
+          <div class="product-header">
+            <div class="product-kicker">LIMITED ARCHIVE DROP · 2026</div>
+            <div class="product-title-row">
+              <h1 class="product-title">Kinetix 01 Chrome</h1>
+              <div class="product-price" id="product-price">$380</div>
+            </div>
+            <p class="product-desc" id="product-desc">
+              Mirror-cast liquid metal exo-cage over an architectural woven upper, suspended on a forged carbon torsion plate and optical air chambers.
+            </p>
+          </div>
+
+          <!-- Material / Colorway Selector -->
+          <div class="control-block">
+            <div class="control-head">
+              <span class="control-label">FINISH &amp; EDITION</span>
+              <span class="control-val" id="selected-finish-label">Liquid Mercury</span>
+            </div>
+            <div class="finish-grid" role="radiogroup" aria-label="Select colorway finish">
+              <button type="button" class="finish-card active" data-finish="mercury" aria-checked="true">
+                <span class="swatch swatch-mercury" aria-hidden="true"></span>
+                <span class="finish-meta">
+                  <span class="finish-name">Mercury</span>
+                  <span class="finish-sub">Mirror Chrome</span>
+                </span>
+              </button>
+              <button type="button" class="finish-card" data-finish="gold" aria-checked="false">
+                <span class="swatch swatch-gold" aria-hidden="true"></span>
+                <span class="finish-meta">
+                  <span class="finish-name">Atelier Gold</span>
+                  <span class="finish-sub">24K Satin Brass</span>
+                </span>
+              </button>
+              <button type="button" class="finish-card" data-finish="obsidian" aria-checked="false">
+                <span class="swatch swatch-obsidian" aria-hidden="true"></span>
+                <span class="finish-meta">
+                  <span class="finish-name">Obsidian</span>
+                  <span class="finish-sub">Smoked Carbon</span>
+                </span>
+              </button>
+              <button type="button" class="finish-card" data-finish="alabaster" aria-checked="false">
+                <span class="swatch swatch-alabaster" aria-hidden="true"></span>
+                <span class="finish-meta">
+                  <span class="finish-name">Alabaster</span>
+                  <span class="finish-sub">Brushed Pearl</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="control-block">
+            <div class="control-head">
+              <span class="control-label">SELECT SIZE (EU)</span>
+              <span class="control-val" id="selected-size-label">EU 42 · In Stock</span>
+            </div>
+            <div class="size-grid" role="radiogroup" aria-label="Select EU size">
+              <button type="button" class="size-btn" data-size="40">40</button>
+              <button type="button" class="size-btn" data-size="41">41</button>
+              <button type="button" class="size-btn active" data-size="42">42</button>
+              <button type="button" class="size-btn" data-size="43">43</button>
+              <button type="button" class="size-btn" data-size="44">44</button>
+              <button type="button" class="size-btn" data-size="45">45</button>
+            </div>
+          </div>
+
+          <!-- Engineering Specs Strip -->
+          <div class="spec-strip">
+            <div class="spec-cell">
+              <span class="spec-k">WEIGHT</span>
+              <span class="spec-v" id="spec-weight">286g</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-k">CHASSIS</span>
+              <span class="spec-v">5-Layer</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-k">SHANK</span>
+              <span class="spec-v" id="spec-shank">3K Carbon</span>
+            </div>
+          </div>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="cta-stack">
+            <button type="button" id="reserve-btn" class="btn-primary">
+              <span>Reserve Pair — <strong id="cta-price">$380</strong></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <button type="button" id="panel-explode-btn" class="btn-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 3L3 8l9 5 9-5-9-5Z" />
+                <path d="M3 13l9 5 9-5" />
+              </svg>
+              <span id="panel-explode-text">Inspect Exploded Architecture</span>
+            </button>
+          </div>
+
+          <div class="atelier-footer">
+            <span>Authenticated Serialized Pair · Free Express Dispatch</span>
+            <a href="https://setifistech.com" target="_blank" rel="noopener noreferrer">Built by Setifis Tech</a>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Reservation Bag Drawer -->
+      <div id="bag-drawer" class="bag-drawer" aria-hidden="true">
+        <div class="bag-card">
+          <div class="bag-card-head">
+            <div>
+              <div class="bag-kicker">ATELIER ALLOCATION</div>
+              <h2 class="bag-title">Reserved Pairs</h2>
+            </div>
+            <button type="button" id="bag-close" class="bag-close" aria-label="Close bag">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div id="bag-items" class="bag-items"></div>
+          <div class="bag-foot">
+            <div class="bag-total-row">
+              <span>Total Allocation</span>
+              <strong id="bag-total">$0</strong>
+            </div>
+            <button type="button" id="bag-confirm-btn" class="btn-primary bag-confirm">
+              Confirm Priority Drop
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
