@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocSpot Clinic OS — Tactile Booking &amp; Live Queue Command | Setifis Tech</title>
+    <meta
+      name="description"
+      content="Calm minimal healthcare clinic booking and real-time waiting-room queue OS with live room telemetry, instant QR pass generation, and WhatsApp reminder flow. Built by Setifis Tech."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23047857'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='white' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Top Clinical Navigation Bar -->
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span class="brand-name">DocSpot</span>
+            <span class="brand-sub">CLINIC OS</span>
+          </div>
+        </div>
+
+        <nav class="dept-tabs" role="tablist" aria-label="Clinic departments">
+          <button type="button" class="dept-tab active" data-dept="all" role="tab" aria-selected="true">All Units</button>
+          <button type="button" class="dept-tab" data-dept="cardiology" role="tab" aria-selected="false">Cardiology</button>
+          <button type="button" class="dept-tab" data-dept="dental" role="tab" aria-selected="false">Dental Care</button>
+          <button type="button" class="dept-tab" data-dept="dermatology" role="tab" aria-selected="false">Dermatology</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="live-status" aria-live="polite">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Avg Wait: <strong id="hdr-wait">6 min</strong></span>
+          </div>
+          <button type="button" id="call-next-btn" class="call-next-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+            <span>Call Next</span>
+          </button>
+          <a class="studio-chip" href="https://setifistech.com" target="_blank" rel="noopener noreferrer">
+            Setifis Tech
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H9M17 7V15" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Live Notification Toast -->
+      <div id="clinic-toast" class="clinic-toast" role="status" aria-live="polite"></div>
+
+      <!-- Main Split Workspace -->
+      <main class="workspace">
+        <!-- Left Operations Column: Live Queue Stage + Room Occupancy + Throughput Chart -->
+        <section class="ops-column" aria-label="Live clinic waiting room and room telemetry">
+          <!-- Hero Live Queue Banner -->
+          <div class="queue-hero-card">
+            <div class="queue-hero-left">
+              <div class="kicker-row">
+                <span class="live-pill">LIVE QUEUE BOARD</span>
+                <span class="clinic-loc">Al-Shifa Medical Hub · Floor 02</span>
+              </div>
+              <div class="now-serving-row">
+                <div class="ticket-block">
+                  <span class="ticket-label">NOW SERVING</span>
+                  <div class="ticket-number" id="now-serving-code">#A-14</div>
+                </div>
+                <div class="serving-meta">
+                  <div class="serving-patient" id="now-serving-patient">Yasmine Khelifi</div>
+                  <div class="serving-room" id="now-serving-room">Room 01 · Dr. Nadia Benali · Cardiology</div>
+                  <div class="serving-badges">
+                    <span class="badge-teal" id="queue-waiting-count">4 waiting</span>
+                    <span class="badge-emerald">On Schedule · -85% Wait</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="queue-gauge-wrap">
+              <canvas id="wait-gauge-canvas" width="164" height="164" aria-label="Live clinic wait time efficiency gauge"></canvas>
+              <div class="gauge-overlay">
+                <span class="gauge-val" id="gauge-min">6m</span>
+                <span class="gauge-sub">EST. WAIT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Active Consultation Rooms -->
+          <div class="rooms-grid" id="rooms-grid" aria-label="Active consultation rooms"></div>
+
+          <!-- Bottom Row: Live Waiting Queue + Smooth Throughput Telemetry Canvas -->
+          <div class="lower-grid">
+            <div class="queue-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Waiting Room Queue</h2>
+                  <p class="card-sub">Auto-synced with patient mobile pass &amp; SMS/WhatsApp alerts</p>
+                </div>
+                <span class="queue-chip" id="queue-chip-count">4 in line</span>
+              </div>
+              <ul class="queue-list" id="queue-list"></ul>
+            </div>
+
+            <div class="telemetry-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Patient Flow Telemetry</h2>
+                  <p class="card-sub">Live check-ins vs avg wait time (today)</p>
+                </div>
+                <span class="delta-chip" id="flow-delta">94% On-Time</span>
+              </div>
+              <div class="flow-canvas-box">
+                <canvas id="flow-chart-canvas" aria-label="Live patient throughput chart"></canvas>
+              </div>
+              <div class="telemetry-stats">
+                <div class="t-stat">
+                  <span class="t-k">SERVED TODAY</span>
+                  <strong class="t-v" id="stat-served">38</strong>
+                </div>
+                <div class="t-stat">
+                  <span class="t-k">NO-SHOW RATE</span>
+                  <strong class="t-v emerald">2.1%</strong>
+                </div>
+                <div class="t-stat">
+                  <span class="t-k">WHATSAPP ALERTS</span>
+                  <strong class="t-v" id="stat-alerts">41</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Instant Patient Booking & Digital Queue Pass -->
+        <aside class="booking-column" aria-label="Instant appointment booking">
+          <div class="booking-card">
+            <div class="booking-head">
+              <div>
+                <span class="booking-kicker">INSTANT PATIENT BOOKING</span>
+                <h1 class="booking-title">Book &amp; Skip the Lobby</h1>
+              </div>
+              <div class="mode-toggle" role="group" aria-label="Visit mode">
+                <button type="button" class="mode-btn active" data-mode="clinic">In-Clinic</button>
+                <button type="button" class="mode-btn" data-mode="video">Video</button>
+              </div>
+            </div>
+
+            <!-- Specialist Selector -->
+            <div class="field-group">
+              <div class="field-head">
+                <span class="field-label">SPECIALIST</span>
+                <span class="field-val" id="selected-doc-fee">$45 · Verified</span>
+              </div>
+              <div class="doctor-list" id="doctor-list" role="radiogroup" aria-label="Select doctor"></div>
+            </div>
+
+            <!-- Time Slot Grid -->
+            <div class="field-group">
+              <div class="field-head">
+                <span class="field-label">TODAY · NEXT AVAILABLE SLOTS</span>
+                <span class="field-val" id="selected-slot-label">10:45 AM</span>
+              </div>
+              <div class="slot-grid" id="slot-grid" role="radiogroup" aria-label="Select time slot"></div>
+            </div>
+
+            <!-- WhatsApp Reminder Switch -->
+            <div class="reminder-row">
+              <div class="reminder-copy">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span>Live WhatsApp Queue Alert (2 patients ahead)</span>
+              </div>
+              <span class="reminder-on">ACTIVE</span>
+            </div>
+
+            <!-- Primary CTA -->
+            <button type="button" id="book-btn" class="btn-primary">
+              <span id="book-btn-label">Confirm Slot · Get Ticket #A-19</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+
+            <!-- Instant Digital Pass Card (Updates & expands on book) -->
+            <div id="pass-card" class="pass-card" aria-live="polite">
+              <div class="pass-left">
+                <div class="pass-kicker" id="pass-kicker">READY TO CHECK IN</div>
+                <div class="pass-code" id="pass-code">TICKET #A-19</div>
+                <div class="pass-detail" id="pass-detail">Dr. Nadia Benali · 10:45 AM · In-Clinic</div>
+                <div class="pass-status" id="pass-status">Tap Confirm to lock your live queue spot</div>
+              </div>
+              <canvas id="pass-qr-canvas" width="76" height="76" class="pass-qr" aria-label="Digital check-in QR pass"></canvas>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

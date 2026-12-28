@@ -17,6 +17,8 @@ High-craft interactive **Desktop + Mobile** web apps, 3D WebGL experiences, Fint
 
 | **03** | **Kinetix 01 Chrome — 3D Luxury Sneaker Configurator** | 3D WebGL · Three.js · E-Commerce | `"chrome"` | [Live Site ↗](https://setifis-chrome-drop-3d.vercel.app) | [`03-chrome-drop-3d`](./03-chrome-drop-3d) |
 
+| **04** | **DocSpot Clinic OS — Tactile Booking & Live Queue Command** | Healthcare · Booking UI · Live Queue | `"clinic"` | [Live Site ↗](https://setifis-docspot-clinic-os.vercel.app) | [`04-docspot-clinic-os`](./04-docspot-clinic-os) |
+
 ---
 
 ## Need a Custom Mobile App, SaaS Platform, or High-Converting Website?
