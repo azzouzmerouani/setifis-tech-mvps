@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Haulix 3D — Global Freight &amp; Live Shipment Globe | Setifis Tech</title>
+    <meta
+      name="description"
+      content="Real-time 3D global freight control tower with interactive dotted globe projection, great-circle shipping arcs, container telemetry, and instant corridor rerouting. Built by Setifis Tech."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0F1A'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23EA580C' stroke-width='2.4'/%3E%3Cpath d='M7 16h18M16 7c3 3 3 15 0 18M16 7c-3 3-3 15 0 18' fill='none' stroke='%2338BDF8' stroke-width='1.5'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18" />
+              <path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+            </svg>
+          </div>
+          <span class="brand-name">Haulix</span>
+          <span class="brand-divider"></span>
+          <span class="brand-tag">FREIGHT TOWER</span>
+        </div>
+
+        <nav class="mode-tabs" aria-label="Transport Mode Filter">
+          <button class="mode-tab active" data-filter="all" type="button">All Lanes</button>
+          <button class="mode-tab" data-filter="sea" type="button">Ocean Freight</button>
+          <button class="mode-tab" data-filter="air" type="button">Air Cargo</button>
+          <button class="mode-tab" data-filter="priority" type="button">Priority</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="utc-pill">
+            <span class="status-dot"></span>
+            <span id="live-shipments-count">248 ACTIVE</span>
+          </div>
+          <button id="reroute-btn" class="reroute-btn" type="button">
+            <span>Reroute Alert</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="tower-toast" class="tower-toast" role="status" aria-live="polite"></div>
+
+      <main class="workspace">
+        <!-- Left: 3D Globe Command Stage -->
+        <section class="globe-stage">
+          <div class="stage-overlay-top">
+            <div class="stage-kicker">
+              <span class="mono-label">LIVE TELEMETRY · 3D ORBIT</span>
+              <span id="active-corridor-badge" class="corridor-badge">ALG → RTM · SEA</span>
+            </div>
+            <div class="globe-controls">
+              <button id="reset-view-btn" class="ctrl-btn" type="button" title="Reset globe orbit">
+                Global View
+              </button>
+              <button id="toggle-spin-btn" class="ctrl-btn active" type="button" title="Toggle auto orbit">
+                Auto-Orbit
+              </button>
+            </div>
+          </div>
+
+          <canvas id="globe-canvas" aria-label="Interactive 3D Freight Shipment Globe"></canvas>
+
+          <div class="stage-kpi-bar">
+            <div class="kpi-tile">
+              <span class="kpi-k">ON-TIME RATE</span>
+              <span id="kpi-ontime" class="kpi-v accent-blue">96.4%</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-k">IN TRANSIT TEU</span>
+              <span id="kpi-teu" class="kpi-v">14,820</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-k">AVG KNOTS / MACH</span>
+              <span id="kpi-speed" class="kpi-v">21.4 kn</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-k">DELAYED ALERTS</span>
+              <span id="kpi-alerts" class="kpi-v accent-orange">2</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Active Shipment Inspector & Corridor Manifest -->
+        <aside class="inspector-col">
+          <div class="inspector-card">
+            <div class="insp-head">
+              <div>
+                <div class="mono-label">SELECTED SHIPMENT</div>
+                <h1 id="sel-id" class="sel-id">HLX-8842</h1>
+              </div>
+              <span id="sel-status" class="status-pill is-ok">On Schedule</span>
+            </div>
+
+            <div class="route-banner">
+              <div class="port-box">
+                <span id="sel-origin-code" class="port-code">ALG</span>
+                <span id="sel-origin-name" class="port-city">Algiers Port</span>
+              </div>
+              <div class="route-line-wrap">
+                <div class="route-line">
+                  <div id="sel-progress-bar" class="route-progress" style="width: 68%"></div>
+                  <span id="sel-plane-dot" class="route-node" style="left: 68%"></span>
+                </div>
+                <span id="sel-mode-label" class="route-mode">OCEAN · 68%</span>
+              </div>
+              <div class="port-box align-right">
+                <span id="sel-dest-code" class="port-code">RTM</span>
+                <span id="sel-dest-name" class="port-city">Rotterdam</span>
+              </div>
+            </div>
+
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="d-k">VESSEL / CARRIER</span>
+                <span id="sel-vessel" class="d-v">MV Atlas Horizon</span>
+              </div>
+              <div class="detail-item">
+                <span class="d-k">CARGO PAYLOAD</span>
+                <span id="sel-cargo" class="d-v">Industrial Parts · 42t</span>
+              </div>
+              <div class="detail-item">
+                <span class="d-k">ETA WINDOW</span>
+                <span id="sel-eta" class="d-v mono">31 Dec · 06:40 UTC</span>
+              </div>
+              <div class="detail-item">
+                <span class="d-k">TEMPERATURE</span>
+                <span id="sel-temp" class="d-v mono">18.4°C · Normal</span>
+              </div>
+            </div>
+
+            <div class="manifest-head">
+              <span class="mono-label">ACTIVE CORRIDORS</span>
+              <span id="corridor-count" class="mono-sub">5 lanes</span>
+            </div>
+
+            <ul id="corridor-list" class="corridor-list"></ul>
+
+            <button id="dispatch-btn" class="btn-dispatch" type="button">
+              <span id="dispatch-label">Lock Customs &amp; Send ETA</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+            </button>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

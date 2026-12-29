@@ -19,6 +19,8 @@ High-craft interactive **Desktop + Mobile** web apps, 3D WebGL experiences, Fint
 
 | **04** | **DocSpot Clinic OS — Tactile Booking & Live Queue Command** | Healthcare · Booking UI · Live Queue | `"clinic"` | [Live Site ↗](https://setifis-docspot-clinic-os.vercel.app) | [`04-docspot-clinic-os`](./04-docspot-clinic-os) |
 
+| **05** | **Haulix 3D — Global Freight & Live Shipment Globe** | 3D Globe · Logistics · Live Radar | `"fleet"` | [Live Site ↗](https://setifis-haulix-globe-fleet.vercel.app) | [`05-haulix-globe-fleet`](./05-haulix-globe-fleet) |
+
 ---
 
 ## Need a Custom Mobile App, SaaS Platform, or High-Converting Website?
