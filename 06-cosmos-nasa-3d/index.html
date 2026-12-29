@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Cosmos 3D — NASA Solar System Learning App | Setifis Tech</title>
+    <meta
+      name="description"
+      content="Full-screen mobile 3D Solar System learning app powered by official NASA 3D GLB planetary models and Apple Liquid Glass UI. Built by Setifis Tech."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050811'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2338BDF8'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' transform='rotate(-22 16 16)' fill='none' stroke='%23FDE68A' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="mobile-stage">
+      <!-- Full-bleed Ultra Hyper-Realistic NASA 3D WebGL Canvas -->
+      <canvas id="solar-canvas" aria-label="Interactive 3D NASA Solar System"></canvas>
+
+      <!-- Loading Glass Pill (auto-hides immediately when all 9 NASA GLBs finish) -->
+      <div id="loader-pill" class="glass-pill loader-pill" role="status" aria-live="polite">
+        <span class="loader-dot"></span>
+        <span id="loader-text">Loading NASA 3D Models…</span>
+      </div>
+
+      <!-- Top Floating Liquid Glass Chrome -->
+      <header class="top-chrome">
+        <!-- Brand lockup in top-left corner (live app; seamlessly replaced by studio overlay in ?reel=1) -->
+        <a id="live-brand-pill" class="glass-pill brand-pill" href="https://setifistech.com" target="_blank" rel="noreferrer">
+          <img src="/setifis-logo.webp" alt="Setifis Tech" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">Setifis Tech</span>
+            <span class="brand-handle">@setif_istech</span>
+          </div>
+        </a>
+
+        <!-- Top-right quick controls (NASA badge + Orbit/Speed) -->
+        <div class="top-controls">
+          <button id="overview-btn" class="glass-btn active" type="button" title="Full Solar System Overview">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <circle cx="12" cy="12" r="3" />
+              <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-24 12 12)" />
+            </svg>
+            <span>System</span>
+          </button>
+          <button id="speed-btn" class="glass-btn" type="button" title="Cycle orbital time-warp">
+            <span id="speed-label">1×</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Subtle floating NASA source indicator above hero -->
+      <div class="nasa-badge-row">
+        <div class="glass-chip nasa-chip">
+          <span class="live-dot"></span>
+          <span>NASA 3D GLB · REAL TELEMETRY</span>
+        </div>
+      </div>
+
+      <!-- Floating Bottom Liquid Glass Learning Sheet + Planet Dock -->
+      <section class="bottom-hud" aria-label="Planetary Learning Panel">
+        <!-- Planet Header & Telemetry Liquid Glass Card -->
+        <div id="planet-sheet" class="glass-sheet">
+          <div class="sheet-top">
+            <div class="sheet-title-col">
+              <div id="planet-badge" class="planet-badge">SOLAR SYSTEM · 9 NASA MODELS</div>
+              <h1 id="planet-name" class="planet-name">Solar System</h1>
+              <p id="planet-sub" class="planet-sub">Tap any planet to fly into NASA 3D close-up</p>
+            </div>
+            <div class="seg-control" role="tablist" aria-label="Learning tabs">
+              <button class="seg-btn active" data-tab="facts" type="button" role="tab">Facts</button>
+              <button class="seg-btn" data-tab="layers" type="button" role="tab">Layers</button>
+              <button class="seg-btn" data-tab="quiz" type="button" role="tab">Quiz</button>
+            </div>
+          </div>
+
+          <!-- 4-column Liquid Glass Telemetry Strip -->
+          <div id="metrics-row" class="metrics-row"></div>
+
+          <!-- Dynamic Tab Content -->
+          <div id="tab-facts" class="tab-panel active">
+            <p id="fact-text" class="fact-text"></p>
+          </div>
+
+          <div id="tab-layers" class="tab-panel">
+            <div id="layers-bar" class="layers-bar"></div>
+            <div id="layers-legend" class="layers-legend"></div>
+          </div>
+
+          <div id="tab-quiz" class="tab-panel">
+            <p id="quiz-q" class="quiz-q"></p>
+            <div id="quiz-options" class="quiz-options"></div>
+            <p id="quiz-feedback" class="quiz-feedback"></p>
+          </div>
+        </div>
+
+        <!-- Liquid Glass Planet Selector Dock -->
+        <nav id="planet-dock" class="glass-dock" aria-label="Select Celestial Body"></nav>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

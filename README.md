@@ -21,6 +21,8 @@ High-craft interactive **Desktop + Mobile** web apps, 3D WebGL experiences, Fint
 
 | **05** | **Haulix 3D — Global Freight & Live Shipment Globe** | 3D Globe · Logistics · Live Radar | `"fleet"` | [Live Site ↗](https://setifis-haulix-globe-fleet.vercel.app) | [`05-haulix-globe-fleet`](./05-haulix-globe-fleet) |
 
+| **06** | **Cosmos 3D — NASA Solar System Learning App** | NASA 3D · Liquid Glass · Mobile App | `"solar"` | [Live Site ↗](https://setifis-cosmos-nasa-3d.vercel.app) | [`06-cosmos-nasa-3d`](./06-cosmos-nasa-3d) |
+
 ---
 
 ## Need a Custom Mobile App, SaaS Platform, or High-Converting Website?
