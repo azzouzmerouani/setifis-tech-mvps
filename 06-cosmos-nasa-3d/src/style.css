@@ -1,34 +1,41 @@
 :root {
-  --space-void: #03050b;
-  --ink-primary: #f8fafc;
-  --ink-secondary: rgba(241, 245, 249, 0.78);
-  --ink-muted: rgba(203, 213, 225, 0.64);
+  --space-void: #000000;
+  --label-primary: #ffffff;
+  --label-secondary: rgba(255, 255, 255, 0.76);
+  --label-tertiary: rgba(255, 255, 255, 0.52);
+  --separator: rgba(255, 255, 255, 0.14);
   --accent: #38bdf8;
 
-  /* Apple Liquid Glass Material Tokens */
-  --glass-bg: linear-gradient(
-    145deg,
+  /* Apple iOS 26 Liquid Glass Material Tokens */
+  --lg-fill: linear-gradient(
+    142deg,
     rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.045) 52%,
+    rgba(255, 255, 255, 0.045) 48%,
+    rgba(255, 255, 255, 0.105) 100%
+  );
+  --lg-fill-sheet: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.125) 0%,
+    rgba(255, 255, 255, 0.04) 52%,
     rgba(255, 255, 255, 0.095) 100%
   );
-  --glass-bg-dense: linear-gradient(
-    155deg,
-    rgba(16, 22, 38, 0.62) 0%,
-    rgba(10, 14, 26, 0.52) 55%,
-    rgba(22, 30, 52, 0.58) 100%
+  --lg-rim-gradient: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.18) 28%,
+    rgba(255, 255, 255, 0.05) 54%,
+    rgba(255, 255, 255, 0.22) 82%,
+    rgba(255, 255, 255, 0.44) 100%
   );
-  --glass-border: rgba(255, 255, 255, 0.22);
-  --glass-specular:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
-    inset 1px 0 0 rgba(255, 255, 255, 0.12);
-  --glass-shadow:
-    0 24px 48px rgba(0, 0, 0, 0.52),
-    0 6px 16px rgba(0, 0, 0, 0.32);
+  --lg-inner-caustic:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.52),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.12),
+    inset 1px 0 1px rgba(255, 255, 255, 0.18);
+  --lg-elevation:
+    0 22px 46px rgba(0, 0, 0, 0.46),
+    0 4px 14px rgba(0, 0, 0, 0.24);
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sf: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', sans-serif;
 }
 
 *,
@@ -39,13 +46,20 @@
   padding: 0;
 }
 
+.svg-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
 html,
 body {
   width: 100%;
   height: 100%;
   background: var(--space-void);
-  color: var(--ink-primary);
-  font-family: var(--font-sans);
+  color: var(--label-primary);
+  font-family: var(--font-sf);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
   user-select: none;
@@ -69,7 +83,7 @@ button:focus-visible {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: radial-gradient(ellipse 80% 60% at 50% 34%, #0b1428 0%, #050812 56%, #020308 100%);
+  background: radial-gradient(ellipse 85% 65% at 50% 32%, #091122 0%, #03060d 58%, #000000 100%);
 }
 
 #solar-canvas {
@@ -86,16 +100,54 @@ button:focus-visible {
   cursor: grabbing;
 }
 
-/* Liquid Glass Core Primitives */
-.glass-pill,
-.glass-btn,
-.glass-chip,
-.glass-sheet,
-.glass-dock {
-  backdrop-filter: blur(26px) saturate(185%);
-  -webkit-backdrop-filter: blur(26px) saturate(185%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-specular), var(--glass-shadow);
+/* Apple HIG Progressive Bottom Scrim (keeps floating typography legible without opaque boxes) */
+.bottom-edge-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.44) 44%,
+    rgba(0, 0, 0, 0.12) 74%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+/*
+ * Authentic Apple Liquid Glass Surface
+ * - Crystal-clear low-opacity optical fill (lets planets & colors refract cleanly through)
+ * - Chromium SVG <feDisplacementMap> optical lensing + blur + high saturation boost
+ * - Masked 138deg directional specular glass rim highlight (top-left & bottom-right bevel)
+ */
+.lg-surface {
+  position: relative;
+  background: var(--lg-fill);
+  backdrop-filter: url(#apple-liquid-glass) blur(18px) saturate(210%) brightness(1.1);
+  -webkit-backdrop-filter: blur(24px) saturate(200%) brightness(1.08);
+  box-shadow: var(--lg-inner-caustic), var(--lg-elevation);
+}
+
+.lg-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.15px;
+  background: var(--lg-rim-gradient);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 /* Loader Pill */
@@ -107,35 +159,31 @@ button:focus-visible {
   z-index: 30;
   padding: 10px 18px;
   border-radius: 999px;
-  background: var(--glass-bg-dense);
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-size: 12px;
-  font-weight: 600;
-  transition: opacity 260ms ease, transform 260ms ease;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .loader-pill.hidden {
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -56%);
+  display: none;
 }
 
 .loader-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 12px #38bdf8;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
 }
 
 /* Top Floating Chrome */
 .top-chrome {
   position: absolute;
-  top: max(16px, env(safe-area-inset-top));
-  left: 14px;
-  right: 14px;
+  top: max(18px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -144,9 +192,9 @@ button:focus-visible {
   pointer-events: none;
 }
 
-/* Reel mode: reserve top-left safe zone for studio 1080x1920 logo+name overlay */
+/* Reel mode: keep clear below 1080x1920 top-corner brand bar */
 body.reel-mode .top-chrome {
-  top: 94px;
+  top: 90px;
 }
 
 body.reel-mode #live-brand-pill {
@@ -159,253 +207,236 @@ body.reel-mode #live-brand-pill {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 6px 13px 6px 7px;
+  padding: 5px 14px 5px 6px;
   border-radius: 999px;
-  background: var(--glass-bg-dense);
   text-decoration: none;
-  color: var(--ink-primary);
-  transition: transform 180ms ease, border-color 180ms ease;
-}
-
-.brand-pill:hover {
-  transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.36);
+  color: var(--label-primary);
 }
 
 .brand-logo {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.28);
   background: #f4f2ff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.12;
 }
 
 .brand-name {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .brand-handle {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--label-tertiary);
 }
 
-.top-controls {
+/* iOS 26 Unified Floating Liquid Glass Toolbar Capsule */
+.toolbar-cluster {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  padding: 4px;
+  border-radius: 999px;
+  gap: 2px;
 }
 
-.glass-btn {
-  height: 36px;
-  padding: 0 13px;
+.tb-btn {
+  height: 32px;
+  padding: 0 12px;
   border-radius: 999px;
-  background: var(--glass-bg-dense);
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--ink-secondary);
-  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+  letter-spacing: -0.01em;
+  color: var(--label-secondary);
+  transition: background 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
 }
 
-.glass-btn:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.36);
-}
-
-.glass-btn.active {
-  background: linear-gradient(145deg, rgba(56, 189, 248, 0.34), rgba(37, 99, 235, 0.22));
-  border-color: rgba(125, 211, 252, 0.62);
+.tb-btn:hover {
   color: #ffffff;
 }
 
-/* NASA Telemetry Micro Badge */
-.nasa-badge-row {
-  position: absolute;
-  top: 66px;
-  left: 14px;
-  z-index: 10;
-  pointer-events: none;
+.tb-btn.active {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45);
 }
 
-body.reel-mode .nasa-badge-row {
-  top: 98px;
+.tb-speed {
+  min-width: 38px;
+  justify-content: center;
+  padding: 0 9px;
+  font-variant-numeric: tabular-nums;
 }
 
-.nasa-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--glass-bg);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.11em;
-  color: rgba(241, 245, 249, 0.88);
+.tb-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.16);
 }
 
-.live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 8px #34d399;
-}
-
-/* Bottom Floating Liquid Glass HUD */
+/* Bottom HUD Layout (Inset 18px per iOS 26 HIG) */
 .bottom-hud {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  max-width: 440px;
+  left: 18px;
+  right: 18px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  max-width: 432px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   z-index: 12;
   pointer-events: none;
 }
 
 body.reel-mode .bottom-hud {
-  bottom: 58px;
+  bottom: 34px;
 }
 
-.glass-sheet {
-  pointer-events: auto;
-  border-radius: 26px;
-  padding: 16px 16px 15px;
-  background: var(--glass-bg-dense);
+/* Open Apple Content Title Block (Floats cleanly above the Liquid Glass control sheet) */
+.hero-caption {
+  padding: 0 4px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  position: relative;
-  overflow: hidden;
+  gap: 3px;
 }
 
-/* Liquid Glass top luminous refraction streak */
-.glass-sheet::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 14%;
-  right: 14%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-  pointer-events: none;
-}
-
-.sheet-top {
+.caption-top {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 10px;
 }
 
-.sheet-title-col {
-  min-width: 0;
-}
-
-.planet-badge {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
+.caption-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--accent);
-  margin-bottom: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+  margin-bottom: 1px;
 }
 
-.planet-name {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+.caption-title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   color: #ffffff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
 }
 
-.planet-sub {
-  font-size: 11.5px;
-  color: var(--ink-muted);
-  margin-top: 2px;
+.caption-sub {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--label-secondary);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
 }
 
-/* Segmented Liquid Glass Control */
+/* iOS 26 Floating Liquid Glass Segmented Control (Concentric: 999px outer / 999px inner lens) */
 .seg-control {
+  pointer-events: auto;
   display: inline-flex;
-  padding: 3px;
+  padding: 3.5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 2px;
   flex-shrink: 0;
 }
 
 .seg-btn {
-  padding: 5px 10px;
+  height: 28px;
+  padding: 0 11px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  color: var(--ink-muted);
-  transition: background 180ms ease, color 180ms ease;
+  letter-spacing: -0.01em;
+  color: var(--label-secondary);
+  transition: background 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
 }
 
 .seg-btn.active {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.24);
   color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.48), 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* 4-column Scientific Telemetry Strip */
+/* Crystal-Clear Apple Liquid Glass Info Sheet (Concentric outer radius 30px) */
+.glass-sheet {
+  pointer-events: auto;
+  border-radius: 30px;
+  padding: 16px 18px 16px;
+  background: var(--lg-fill-sheet);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* Open Apple Telemetry Row (Zero boxed cards inside glass!) */
 .metrics-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 7px;
+  gap: 4px;
 }
 
-.metric-chip {
-  padding: 8px 8px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.065);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+.metric-col {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding: 0 6px;
+  position: relative;
 }
 
-.m-k {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
+.metric-col:first-child {
+  padding-left: 0;
+}
+
+.metric-col + .metric-col::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--separator);
 }
 
 .m-v {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: #ffffff;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-/* Tab Panels */
+.m-k {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--label-tertiary);
+  white-space: nowrap;
+}
+
+.sheet-divider {
+  height: 1px;
+  background: var(--separator);
+  width: 100%;
+}
+
+/* Tab Content */
 .tab-panel {
   display: none;
 }
@@ -415,20 +446,22 @@ body.reel-mode .bottom-hud {
 }
 
 .fact-text {
-  font-size: 12.5px;
-  line-height: 1.48;
-  color: var(--ink-secondary);
+  font-size: 13.5px;
+  line-height: 1.46;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--label-secondary);
 }
 
-/* Layers Visualization */
+/* Layers Composition */
 .layers-bar {
-  height: 10px;
+  height: 8px;
   border-radius: 999px;
   overflow: hidden;
   display: flex;
-  gap: 2px;
-  margin-bottom: 9px;
-  background: rgba(255, 255, 255, 0.08);
+  gap: 3px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .layer-seg {
@@ -439,15 +472,16 @@ body.reel-mode .bottom-hud {
 .layers-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: 6px 14px;
 }
 
 .layer-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  color: var(--ink-secondary);
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label-secondary);
 }
 
 .layer-dot {
@@ -456,86 +490,79 @@ body.reel-mode .bottom-hud {
   border-radius: 50%;
 }
 
-/* Interactive Quiz */
+/* Interactive Quiz (Clean Apple translucent inline pills — no competing glass borders) */
 .quiz-q {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
+  letter-spacing: -0.015em;
   color: #ffffff;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
 .quiz-options {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 7px;
 }
 
 .quiz-opt {
-  padding: 8px 6px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 11px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.11);
+  font-size: 12px;
   font-weight: 600;
-  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+  color: #ffffff;
   text-align: center;
-  transition: background 180ms ease, border-color 180ms ease, transform 160ms ease;
+  transition: background 180ms ease, transform 150ms ease;
 }
 
 .quiz-opt:hover {
-  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.19);
 }
 
 .quiz-opt.correct {
-  background: linear-gradient(145deg, rgba(16, 185, 129, 0.45), rgba(5, 150, 105, 0.34));
-  border-color: rgba(52, 211, 153, 0.92);
-  color: #ecfdf5;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 16px rgba(16, 185, 129, 0.28);
+  background: rgba(48, 209, 88, 0.36);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45), 0 0 18px rgba(48, 209, 88, 0.28);
+  color: #ffffff;
 }
 
 .quiz-opt.wrong {
-  background: rgba(239, 68, 68, 0.25);
-  border-color: rgba(248, 113, 113, 0.7);
+  background: rgba(255, 69, 58, 0.32);
 }
 
 .quiz-feedback {
-  margin-top: 7px;
-  font-size: 11px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
   color: #6ee7b7;
-  min-height: 15px;
+  min-height: 16px;
 }
 
-/* Floating Planet Dock */
+/* iOS 26 Floating Liquid Glass Tab Bar (Concentric: 999px outer / 6px pad / 999px inner lens) */
 .glass-dock {
   pointer-events: auto;
   border-radius: 999px;
-  padding: 6px;
-  background: var(--glass-bg-dense);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.glass-dock::-webkit-scrollbar {
-  display: none;
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
 }
 
 .dock-item {
-  flex: 1 0 auto;
-  height: 36px;
-  padding: 0 11px;
+  height: 44px;
   border-radius: 999px;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  font-size: 11.5px;
+  gap: 3px;
+  font-size: 10.5px;
   font-weight: 600;
-  color: var(--ink-secondary);
-  white-space: nowrap;
-  transition: background 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  letter-spacing: -0.01em;
+  color: var(--label-secondary);
+  transition: background 240ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease, transform 180ms ease;
 }
 
 .dock-item:hover {
@@ -543,26 +570,33 @@ body.reel-mode .bottom-hud {
 }
 
 .dock-item.active {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
   color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.24);
 }
 
 .dock-orb {
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  flex-shrink: 0;
+  box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.35), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45);
+}
+
+/* iOS Home Indicator */
+.home-indicator {
+  width: 132px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+  margin: 2px auto 0;
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .glass-pill,
-  .glass-btn,
-  .glass-chip,
-  .glass-sheet,
-  .glass-dock {
+  .lg-surface {
     backdrop-filter: none;
-    background: rgba(11, 16, 29, 0.96);
+    background: rgba(22, 24, 30, 0.94);
   }
 }
 

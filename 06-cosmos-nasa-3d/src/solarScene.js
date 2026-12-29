@@ -418,11 +418,11 @@ export class SolarSystemScene {
       const { cfg, root } = this.bodies.get(this.focusId);
       const dist = cfg.focusDistance;
       // Offset lookAt downward so the NASA 3D planet frames cleanly in the upper 52% above the Liquid Glass card
-      const verticalLift = cfg.overviewRadius * 0.56;
+      const verticalLift = cfg.overviewRadius * 0.44;
       desiredLook.copy(root.position).add(new THREE.Vector3(0, -verticalLift, 0));
       desiredCam.set(
         root.position.x + Math.cos(this.camPitch) * Math.sin(this.camYaw) * dist,
-        root.position.y + Math.sin(this.camPitch) * dist - verticalLift * 0.28,
+        root.position.y + Math.sin(this.camPitch) * dist - verticalLift * 0.24,
         root.position.z + Math.cos(this.camPitch) * Math.cos(this.camYaw) * dist
       );
       this.macroKeyLight.intensity = cfg.id === 'sun' ? 0.55 : 2.55;
