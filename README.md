@@ -23,6 +23,8 @@ High-craft interactive **Desktop + Mobile** web apps, 3D WebGL experiences, Fint
 
 | **06** | **Cosmos 3D — NASA Solar System Learning App** | NASA 3D · Liquid Glass · Mobile App | `"solar"` | [Live Site ↗](https://setifis-cosmos-nasa-3d.vercel.app) | [`06-cosmos-nasa-3d`](./06-cosmos-nasa-3d) |
 
+| **08** | **DetourCore — Coastal Road-Trip & Travel Planner** | Liquid Glass · Travel UI · Interactive Map | `"travel"` | [Live Site ↗](https://setifis-detour-travel-map.vercel.app) | [`08-detour-travel-map`](./08-detour-travel-map) |
+
 ---
 
 ## Need a Custom Mobile App, SaaS Platform, or High-Converting Website?

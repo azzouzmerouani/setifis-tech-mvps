@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>DetourCore — Spontaneous Coastal Route Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Optical SVG refraction filter for Apple iOS 26 Liquid Glass -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="lg-refract" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2.2" result="soft" />
+        <feDisplacementMap in="SourceGraphic" in2="soft" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main id="app" class="app-shell">
+    <!-- Full-bleed interactive Apple-Maps-inspired Mediterranean Coastal Map -->
+    <div id="map-viewport" class="map-viewport" aria-label="Interactive coastal route map">
+      <div id="map-stage" class="map-stage">
+        <svg id="coastal-map" viewBox="0 0 1200 1800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8FD8E8" />
+              <stop offset="45%" stop-color="#AEE4EE" />
+              <stop offset="100%" stop-color="#D4F1F6" />
+            </linearGradient>
+            <linearGradient id="landGrad" x1="0" y1="0" x2="0.6" y2="1">
+              <stop offset="0%" stop-color="#F7F2E8" />
+              <stop offset="55%" stop-color="#EFE8D9" />
+              <stop offset="100%" stop-color="#E6DCC7" />
+            </linearGradient>
+            <linearGradient id="ridgeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D6E5CE" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#C2D8B8" stop-opacity="0.35" />
+            </linearGradient>
+            <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0.8">
+              <stop offset="0%" stop-color="#0891B2" />
+              <stop offset="55%" stop-color="#EA580C" />
+              <stop offset="100%" stop-color="#D97706" />
+            </linearGradient>
+            <filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="coastShadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0891B2" flood-opacity="0.22" />
+            </filter>
+          </defs>
+
+          <!-- Mediterranean Sea -->
+          <rect x="0" y="0" width="1200" height="1800" fill="url(#seaGrad)" />
+
+          <!-- Subtle bathymetry rings -->
+          <path d="M-40,740 C130,680 280,695 430,605 C565,525 695,550 830,490 C965,430 1090,460 1240,410" fill="none" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="2" />
+          <path d="M-40,670 C110,600 260,625 410,535 C555,448 685,480 820,415 C965,345 1090,375 1240,325" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.6" />
+          <path d="M-40,585 C100,520 250,545 400,455 C545,368 685,395 820,335 C975,265 1095,295 1240,250" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2" />
+
+          <!-- Coastline Landmass (Kabylie / Algiers -> Tigzirt -> Bejaia -> Jijel) -->
+          <path filter="url(#coastShadow)" fill="url(#landGrad)"
+            d="M-60,820 C40,785 110,735 185,745 C245,752 295,695 365,675 C445,652 505,585 595,595 C675,604 715,545 795,530 C875,515 910,475 985,485 C1060,495 1125,445 1260,465 L1260,1860 L-60,1860 Z" />
+
+          <!-- Soft green coastal ridge & cedar forest zones -->
+          <path fill="url(#ridgeGrad)" d="M90,1040 C220,930 390,980 510,875 C640,760 770,840 930,720 C1040,635 1140,680 1240,640 L1240,1180 C1080,1240 920,1160 760,1230 C590,1300 410,1200 240,1290 C130,1345 40,1290 -40,1320 L-40,1080 Z" />
+          <path fill="#DCE8D6" fill-opacity="0.48" d="M220,1380 C380,1290 540,1390 720,1320 C900,1250 1050,1330 1240,1260 L1240,1560 L-40,1560 L-40,1410 Z" />
+
+          <!-- Subtle topographic contour lines -->
+          <g fill="none" stroke="#C7BBA2" stroke-opacity="0.46" stroke-width="1.3">
+            <path d="M-20,960 C160,890 310,860 470,790 C650,710 810,730 980,630 C1090,565 1160,590 1240,560" />
+            <path d="M-20,1095 C190,1005 340,980 520,900 C700,820 840,860 1010,740 C1110,670 1180,700 1240,680" />
+            <path d="M-20,1245 C200,1160 390,1150 580,1060 C740,980 900,1010 1080,890 C1150,845 1200,870 1240,855" />
+            <path d="M-20,1425 C170,1350 370,1365 560,1275 C740,1190 920,1220 1120,1110" />
+          </g>
+
+          <!-- Secondary inland road grid -->
+          <g fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round">
+            <path d="M110,880 C180,990 220,1110 290,1240" />
+            <path d="M460,695 C490,820 515,960 565,1150" />
+            <path d="M770,580 C820,730 855,890 915,1090" />
+            <path d="M1020,515 C1060,680 1090,860 1135,1080" />
+            <path d="M-20,1140 C260,1090 540,1040 840,940 C1020,880 1140,860 1240,840" />
+          </g>
+
+          <!-- Direct Highway (muted dashed) -->
+          <path id="direct-route" d="M150,910 C320,930 490,870 675,800 C850,735 980,680 1085,620"
+            fill="none" stroke="#64748B" stroke-width="4.5" stroke-dasharray="10 10" stroke-opacity="0.52" stroke-linecap="round" />
+
+          <!-- Scenic Detour Route (Glowing vibrant ribbon) -->
+          <path id="scenic-route-bg" d="M150,910 C215,820 285,785 385,720 C485,655 565,610 665,615 C740,618 790,565 865,555 C945,545 1015,525 1085,620"
+            fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92" />
+          <path id="scenic-route" filter="url(#routeGlow)"
+            d="M150,910 C215,820 285,785 385,720 C485,655 565,610 665,615 C740,618 790,565 865,555 C945,545 1015,525 1085,620"
+            fill="none" stroke="url(#routeGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Subtle sea place label -->
+          <text x="530" y="395" fill="#0E7490" fill-opacity="0.38" font-family="Inter, sans-serif" font-weight="700" font-size="22" letter-spacing="8">MEDITERRANEAN SEA</text>
+          <text x="530" y="1280" fill="#78716C" fill-opacity="0.34" font-family="Inter, sans-serif" font-weight="700" font-size="18" letter-spacing="6">KABYLIE COASTAL RIDGE</text>
+
+          <!-- Animated live vehicle beacon along scenic detour -->
+          <g id="vehicle-beacon">
+            <circle r="20" fill="#EA580C" fill-opacity="0.22" class="pulse-ring" />
+            <circle r="9" fill="#FFFFFF" />
+            <circle r="6" fill="#EA580C" />
+          </g>
+
+          <!-- Stop Markers injected by JS -->
+          <g id="map-pins"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Progressive Top Atmospheric Scrim -->
+    <div class="top-scrim" aria-hidden="true"></div>
+
+    <!-- Top Floating Liquid Glass Controls (below Setifis Tech corner pill in ?reel=1) -->
+    <header class="top-hud">
+      <div class="lg-pill route-summary">
+        <span class="route-dot"></span>
+        <span class="route-label">Algiers <span class="sep">→</span> Jijel Coast</span>
+        <span class="route-badge" id="detour-delta">+14 min</span>
+      </div>
+      <button id="shuffle-btn" class="lg-icon-btn" type="button" aria-label="Discover random detour">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 3h5v5" />
+          <path d="M4 20L21 3" />
+          <path d="M21 16v5h-5" />
+          <path d="M15 15l6 6" />
+          <path d="M4 4l5 5" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Route Mode Segmented Control (Apple Liquid Glass Capsule) -->
+    <div class="mode-row">
+      <div class="lg-pill mode-seg" role="tablist" aria-label="Route preference">
+        <button class="seg-btn active" data-mode="scenic" type="button" role="tab" aria-selected="true">Scenic Detour</button>
+        <button class="seg-btn" data-mode="direct" type="button" role="tab" aria-selected="false">Fastest Hwy</button>
+      </div>
+    </div>
+
+    <!-- Bottom Floating Apple iOS 26 Liquid Glass Card Sheet -->
+    <section class="bottom-sheet" aria-live="polite">
+      <div class="sheet-scrim" aria-hidden="true"></div>
+      <div class="lg-sheet stop-card">
+        <div class="sheet-handle" aria-hidden="true"></div>
+
+        <div class="stop-head">
+          <div>
+            <p class="stop-kicker" id="stop-kicker">STOP 01 · CLIFFSIDE OVERLOOK</p>
+            <h1 class="stop-title" id="stop-title">Algiers Bay Corniche</h1>
+          </div>
+          <div class="stop-metric">
+            <span class="metric-val" id="stop-time">09:15</span>
+            <span class="metric-sub" id="stop-km">0 km</span>
+          </div>
+        </div>
+
+        <p class="stop-desc" id="stop-desc">Golden-hour espresso above the harbor before escaping the highway for the coastal ridge road.</p>
+
+        <!-- Open hairline metadata row (zero glass-on-glass nested boxes) -->
+        <div class="meta-row">
+          <div class="meta-item">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+            <span id="meta-perk">Artisan Coffee</span>
+          </div>
+          <span class="meta-dot"></span>
+          <div class="meta-item">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+            <span id="meta-best">Best 08:30</span>
+          </div>
+          <span class="meta-dot"></span>
+          <div class="meta-item">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            <span id="meta-elev">142 m</span>
+          </div>
+        </div>
+
+        <!-- Horizontal Stop Chips -->
+        <div class="stops-rail" id="stops-rail" role="tablist" aria-label="Coastal stops"></div>
+
+        <!-- Action Row -->
+        <div class="cta-row">
+          <button id="detour-btn" class="cta-primary" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span id="cta-label">Add Detour Stop</span>
+          </button>
+          <button id="save-btn" class="cta-ghost" type="button" aria-label="Save route">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Native iOS Home Indicator -->
+      <div class="home-indicator" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
