@@ -27,6 +27,8 @@ High-craft interactive **Desktop + Mobile** web apps, 3D WebGL experiences, Fint
 
 | **09** | **DailyMe AI — Visual Meal Scanner & Macro Coach** | AI Vision · Liquid Glass · Health App | `"scan"` | [Live Site ↗](https://setifis-dailyme-ai-scan.vercel.app) | [`09-dailyme-ai-scan`](./09-dailyme-ai-scan) |
 
+| **10** | **Softday — Breathing Space & Recharge App** | Wellness UI · Liquid Glass · 3D Clay | `"calm"` | [Live Site ↗](https://setifis-softday-breathing.vercel.app) | [`10-softday-breathing`](./10-softday-breathing) |
+
 ---
 
 ## Need a Custom Mobile App, SaaS Platform, or High-Converting Website?
