@@ -25,6 +25,8 @@ High-craft interactive **Desktop + Mobile** web apps, 3D WebGL experiences, Fint
 
 | **08** | **DetourCore — Coastal Road-Trip & Travel Planner** | Liquid Glass · Travel UI · Interactive Map | `"travel"` | [Live Site ↗](https://setifis-detour-travel-map.vercel.app) | [`08-detour-travel-map`](./08-detour-travel-map) |
 
+| **09** | **DailyMe AI — Visual Meal Scanner & Macro Coach** | AI Vision · Liquid Glass · Health App | `"scan"` | [Live Site ↗](https://setifis-dailyme-ai-scan.vercel.app) | [`09-dailyme-ai-scan`](./09-dailyme-ai-scan) |
+
 ---
 
 ## Need a Custom Mobile App, SaaS Platform, or High-Converting Website?
