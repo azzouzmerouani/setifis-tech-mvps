@@ -92,33 +92,33 @@ const drip = {
   x: COL_XS[1],
   targetX: COL_XS[1],
   vx: 0,
-  depth: 10, // Start mid-pour on frame 0 for instant visual energy!
-  targetDepth: 92,
+  depth: 18, // Start mid-pour on frame 0 for instant visual energy!
+  targetDepth: 96,
   vd: 0,
   wavePhase: 0,
 };
 
 function buildDripPath(cx, depth, waveT) {
   const W = 432;
-  const baseLeft = 22 + Math.sin(waveT * 2.1) * 3.5;
-  const baseRight = 18 + Math.cos(waveT * 1.9) * 3.5;
-  const neckW = 34;
-  const bulgeR = Math.min(34, 24 + depth * 0.11);
-  const yTip = Math.max(24, depth);
-  const shoulderL = Math.max(20, cx - neckW * 1.95);
-  const shoulderR = Math.min(W - 20, cx + neckW * 1.95);
+  const baseLeft = 10 + Math.sin(waveT * 2.1) * 2.5;
+  const baseRight = 10 + Math.cos(waveT * 1.9) * 2.5;
+  const neckW = 30;
+  const bulgeR = Math.min(34, 24 + depth * 0.10);
+  const yTip = Math.max(20, depth);
+  const shoulderL = Math.max(16, cx - neckW * 1.9);
+  const shoulderR = Math.min(W - 16, cx + neckW * 1.9);
 
   // Smooth viscous paint drip pouring from hero sky into the active icon circle
   return [
     `M 0 0`,
     `L ${W} 0`,
     `L ${W} ${baseRight.toFixed(1)}`,
-    `C ${(W - 44).toFixed(1)} ${(baseRight + 10).toFixed(1)}, ${(shoulderR + 34).toFixed(1)} ${(baseRight + 8).toFixed(1)}, ${shoulderR.toFixed(1)} ${(baseRight + 2).toFixed(1)}`,
-    `C ${(cx + neckW * 1.05).toFixed(1)} ${(yTip * 0.18).toFixed(1)}, ${(cx + bulgeR).toFixed(1)} ${(yTip * 0.56).toFixed(1)}, ${(cx + bulgeR).toFixed(1)} ${(yTip - bulgeR * 0.62).toFixed(1)}`,
+    `C ${(W - 44).toFixed(1)} ${(baseRight + 8).toFixed(1)}, ${(shoulderR + 34).toFixed(1)} ${(baseRight + 6).toFixed(1)}, ${shoulderR.toFixed(1)} ${(baseRight + 2).toFixed(1)}`,
+    `C ${(cx + neckW * 1.05).toFixed(1)} ${(yTip * 0.18).toFixed(1)}, ${(cx + bulgeR).toFixed(1)} ${(yTip * 0.56).toFixed(1)}, ${(cx + bulgeR).toFixed(1)} ${(yTip - bulgeR * 0.58).toFixed(1)}`,
     `C ${(cx + bulgeR).toFixed(1)} ${(yTip + 2).toFixed(1)}, ${(cx + bulgeR * 0.5).toFixed(1)} ${(yTip + 6).toFixed(1)}, ${cx.toFixed(1)} ${(yTip + 6).toFixed(1)}`,
-    `C ${(cx - bulgeR * 0.5).toFixed(1)} ${(yTip + 6).toFixed(1)}, ${(cx - bulgeR).toFixed(1)} ${(yTip + 2).toFixed(1)}, ${(cx - bulgeR).toFixed(1)} ${(yTip - bulgeR * 0.62).toFixed(1)}`,
+    `C ${(cx - bulgeR * 0.5).toFixed(1)} ${(yTip + 6).toFixed(1)}, ${(cx - bulgeR).toFixed(1)} ${(yTip + 2).toFixed(1)}, ${(cx - bulgeR).toFixed(1)} ${(yTip - bulgeR * 0.58).toFixed(1)}`,
     `C ${(cx - bulgeR).toFixed(1)} ${(yTip * 0.56).toFixed(1)}, ${(cx - neckW * 1.05).toFixed(1)} ${(yTip * 0.18).toFixed(1)}, ${shoulderL.toFixed(1)} ${(baseLeft + 2).toFixed(1)}`,
-    `C ${(shoulderL - 34).toFixed(1)} ${(baseLeft + 8).toFixed(1)}, 44 ${(baseLeft + 10).toFixed(1)}, 0 ${baseLeft.toFixed(1)}`,
+    `C ${(shoulderL - 34).toFixed(1)} ${(baseLeft + 6).toFixed(1)}, 44 ${(baseLeft + 8).toFixed(1)}, 0 ${baseLeft.toFixed(1)}`,
     `Z`,
   ].join(' ');
 }
@@ -163,6 +163,8 @@ function setTheme(cat, isInitial = false) {
   document.documentElement.style.setProperty('--drip-color', cfg.dripColor);
   document.documentElement.style.setProperty('--banner-bg', cfg.bannerBg);
   document.documentElement.style.setProperty('--banner-ink', cfg.bannerInk);
+  dripPath.setAttribute('fill', cfg.dripColor);
+  dripPath.style.fill = cfg.dripColor;
 
   catBtns.forEach((btn) => btn.classList.toggle('active', btn.dataset.cat === cat));
 
@@ -175,7 +177,7 @@ function setTheme(cat, isInitial = false) {
   drip.targetX = COL_XS[cfg.index];
   if (!isInitial) {
     // Re-pour bounce on switch!
-    drip.depth = 30;
+    drip.depth = 26;
     drip.vd = 480;
     lastSwitchTime = performance.now();
   }
@@ -224,8 +226,7 @@ function addToBasket(card) {
   cartTab.style.transform = 'scale(1.16)';
   setTimeout(() => { cartTab.style.transform = ''; }, 240);
 
-  const title = card.querySelector('.item-name')?.textContent || 'Item';
-  showToast(`Added ${title} to basket`);
+  showToast(`Added to basket · ${basketCount}`);
 }
 
 catBtns.forEach((btn) => {
