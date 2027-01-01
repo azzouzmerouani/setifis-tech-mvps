@@ -29,6 +29,8 @@ High-craft interactive **Desktop + Mobile** web apps, 3D WebGL experiences, Fint
 
 | **10** | **Softday — Breathing Space & Recharge App** | Wellness UI · Liquid Glass · 3D Clay | `"calm"` | [Live Site ↗](https://setifis-softday-breathing.vercel.app) | [`10-softday-breathing`](./10-softday-breathing) |
 
+| **11** | **Lumi — Liquid Transition E-Commerce App** | E-Commerce · Liquid UI · Mobile App | `"lumi"` | [Live Site ↗](https://setifis-lumi-liquid-store.vercel.app) | [`11-lumi-liquid-store`](./11-lumi-liquid-store) |
+
 ---
 
 ## Need a Custom Mobile App, SaaS Platform, or High-Converting Website?

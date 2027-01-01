@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lumi — Liquid Collection Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Dynamic Gooey Liquid Hero Header + SVG Wave Drip -->
+    <header class="hero-stage" id="hero-stage">
+      <div class="sky-backdrop" id="sky-backdrop">
+        <!-- Theme sky decorations injected & animated by JS -->
+        <div class="sky-decor sky-baby" id="decor-baby">
+          <div class="cloud-puff cp-1"></div>
+          <div class="cloud-puff cp-2"></div>
+          <div class="cloud-puff cp-3"></div>
+          <div class="rainbow-arc">
+            <svg viewBox="0 0 120 72" fill="none">
+              <path d="M12 64 A48 48 0 0 1 108 64" stroke="#FF8EB8" stroke-width="7" stroke-linecap="round"/>
+              <path d="M21 64 A39 39 0 0 1 99 64" stroke="#FFD670" stroke-width="7" stroke-linecap="round"/>
+              <path d="M30 64 A30 30 0 0 1 90 64" stroke="#85E6B8" stroke-width="7" stroke-linecap="round"/>
+              <path d="M39 64 A21 21 0 0 1 81 64" stroke="#82C8FF" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="star st-1"></span>
+          <span class="star st-2"></span>
+          <span class="star st-3"></span>
+        </div>
+
+        <div class="sky-decor sky-pillow" id="decor-pillow">
+          <div class="crescent-moon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M44 10A24 24 0 1 0 54 46A18 18 0 1 1 44 10Z" fill="#FFF8E6"/>
+            </svg>
+          </div>
+          <span class="twinkle tk-1"></span>
+          <span class="twinkle tk-2"></span>
+          <span class="twinkle tk-3"></span>
+          <span class="twinkle tk-4"></span>
+          <span class="twinkle tk-5"></span>
+          <span class="twinkle tk-6"></span>
+        </div>
+
+        <div class="sky-decor sky-fluffy" id="decor-fluffy">
+          <div class="sun-orb"></div>
+          <div class="peach-cloud pc-1"></div>
+          <div class="peach-cloud pc-2"></div>
+          <span class="spark sp-1"></span>
+          <span class="spark sp-2"></span>
+        </div>
+      </div>
+
+      <!-- Fluid Top Content -->
+      <div class="hero-content">
+        <div class="hero-title-wrap">
+          <h1 class="hero-title" id="hero-title">BABY COLLECTION</h1>
+        </div>
+        <label class="glass-search" id="glass-search">
+          <input type="text" placeholder="Search" readonly aria-label="Search collections" />
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.8-3.8"></path>
+          </svg>
+        </label>
+      </div>
+
+      <!-- Gooey Liquid SVG Drip Curve linking header into active category circle -->
+      <svg class="liquid-drip-svg" viewBox="0 0 432 132" preserveAspectRatio="none" aria-hidden="true">
+        <path id="drip-path" d="" fill="#C8BAFF"></path>
+      </svg>
+    </header>
+
+    <!-- Main Scrollable White Canvas -->
+    <main class="catalog-body">
+      <section class="section-row collections-sec">
+        <div class="sec-head">
+          <h2 class="sec-title" id="col-heading">Collections</h2>
+          <button class="sec-all" type="button">All</button>
+        </div>
+        <div class="cat-rail" id="cat-rail">
+          <button class="cat-btn" data-cat="pillow" type="button">
+            <span class="cat-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18.5 14.5A7.5 7.5 0 0 1 9.5 5.5a7.5 7.5 0 1 0 9 9Z"/>
+                <path d="M16 5h3l-3 3h3"/>
+              </svg>
+            </span>
+            <span class="cat-label">Pillow</span>
+          </button>
+
+          <button class="cat-btn active" data-cat="baby" type="button">
+            <span class="cat-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="7" r="2.2"/>
+                <circle cx="16" cy="7" r="2.2"/>
+                <circle cx="12" cy="13" r="6.5"/>
+                <circle cx="9.8" cy="12.5" r="0.8" fill="currentColor"/>
+                <circle cx="14.2" cy="12.5" r="0.8" fill="currentColor"/>
+                <path d="M10.5 15.2c.8.6 2.2.6 3 0"/>
+              </svg>
+            </span>
+            <span class="cat-label">Baby</span>
+          </button>
+
+          <button class="cat-btn" data-cat="fluffy" type="button">
+            <span class="cat-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 10V5.5a2 2 0 0 1 4 0V9"/>
+                <path d="M12 9V5.5a2 2 0 0 1 4 0V10"/>
+                <circle cx="12" cy="14.5" r="5.5"/>
+                <circle cx="10.2" cy="14.2" r="0.7" fill="currentColor"/>
+                <circle cx="13.8" cy="14.2" r="0.7" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="cat-label">Fluffy</span>
+          </button>
+
+          <button class="cat-btn" data-cat="minis" type="button">
+            <span class="cat-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7Z"/>
+                <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>
+              </svg>
+            </span>
+            <span class="cat-label">Minis</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Animated Story Feature Banner -->
+      <button class="story-banner" id="story-banner" type="button">
+        <div class="banner-left">
+          <span class="banner-icon-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="8,5 19,12 8,19" />
+            </svg>
+          </span>
+          <div class="banner-text">
+            <span class="banner-kicker" id="banner-kicker">Special Film</span>
+            <span class="banner-sub" id="banner-sub">Lumi Baby Collection</span>
+          </div>
+        </div>
+        <img class="banner-mascot" id="banner-mascot" src="./pony.jpg" alt="" />
+        <svg class="banner-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M9 6l6 6-6 6"/>
+        </svg>
+      </button>
+
+      <!-- Related Plush Products -->
+      <section class="section-row items-sec">
+        <div class="sec-head">
+          <h2 class="sec-title">Related Items</h2>
+          <button class="sec-all" type="button">All</button>
+        </div>
+        <div class="items-grid" id="items-grid">
+          <!-- Populated & spring-animated by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Apple iOS 26 Liquid Glass Bottom Tab Bar -->
+    <nav class="lg-tabbar" aria-label="Main navigation">
+      <button class="tab-btn active" type="button" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/>
+        </svg>
+      </button>
+      <button class="tab-btn" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.8-3.8"/>
+        </svg>
+      </button>
+      <button class="tab-btn cart-tab" id="cart-tab" type="button" aria-label="Basket">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 10h14l-1.5 9h-11z"/>
+          <path d="M8.5 10l3.5-5 3.5 5"/>
+        </svg>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+      <button class="tab-btn profile-tab" type="button" aria-label="Profile">
+        <span class="avatar-dot"></span>
+      </button>
+    </nav>
+
+    <!-- Added to Bag Liquid Glass Toast -->
+    <div class="toast-pill" id="toast-pill" role="status" aria-live="polite">Added to basket</div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
