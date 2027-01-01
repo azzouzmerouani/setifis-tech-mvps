@@ -258,29 +258,37 @@ function tick(now) {
 
   dripPath.setAttribute('d', buildDripPath(drip.x, drip.depth, drip.wavePhase));
 
-  // 2) Kinetic 0-2s Entrance Hook (Hero + Search + Banner + Cards)
-  const hProg = springEase(elapsed / 0.72);
-  heroStage.style.transform = `translateY(${((1 - hProg) * -46).toFixed(2)}px)`;
+  // 2) Kinetic 0-2s Entrance Hook (Hero + Search + Staggered Category Circles + Banner + Cards)
+  const hProg = springEase(elapsed / 0.68);
+  heroStage.style.transform = `translateY(${((1 - hProg) * -86).toFixed(2)}px)`;
 
-  const tProg = springEase(sinceSwitch / 0.55);
-  heroTitle.style.opacity = `${Math.min(1, sinceSwitch / 0.22 + 0.15).toFixed(3)}`;
-  heroTitle.style.transform = `translateY(${((1 - tProg) * 18).toFixed(2)}px) scale(${(0.94 + tProg * 0.06).toFixed(3)})`;
+  const tProg = springEase(sinceSwitch / 0.58);
+  heroTitle.style.opacity = `${Math.min(1, sinceSwitch / 0.26 + 0.08).toFixed(3)}`;
+  heroTitle.style.transform = `translateY(${((1 - tProg) * 28).toFixed(2)}px) scale(${(0.88 + tProg * 0.12).toFixed(3)})`;
 
-  const sProg = springEase((elapsed - 0.12) / 0.65);
-  glassSearch.style.opacity = `${Math.max(0.2, Math.min(1, (elapsed - 0.04) / 0.25)).toFixed(3)}`;
-  glassSearch.style.transform = `translateY(${((1 - sProg) * 18).toFixed(2)}px) scale(${(0.95 + sProg * 0.05).toFixed(3)})`;
+  const sProg = springEase((elapsed - 0.14) / 0.62);
+  glassSearch.style.opacity = `${Math.max(0.08, Math.min(1, (elapsed - 0.06) / 0.28)).toFixed(3)}`;
+  glassSearch.style.transform = `translateY(${((1 - sProg) * 24).toFixed(2)}px) scale(${(0.90 + sProg * 0.10).toFixed(3)})`;
 
-  const bProg = springEase(sinceSwitch / 0.68);
-  banner.style.opacity = `${Math.min(1, sinceSwitch / 0.22 + 0.1).toFixed(3)}`;
-  banner.style.transform = `translateY(${((1 - bProg) * 24).toFixed(2)}px) scale(${(0.95 + bProg * 0.05).toFixed(3)})`;
+  catBtns.forEach((btn, i) => {
+    const kDelay = 0.12 + i * 0.09;
+    const kProg = springEase((elapsed - kDelay) / 0.58);
+    const kOp = Math.max(0, Math.min(1, (elapsed - kDelay + 0.04) / 0.22));
+    btn.style.opacity = `${kOp.toFixed(3)}`;
+    btn.style.transform = `translateY(${((1 - kProg) * 32).toFixed(2)}px) scale(${(0.76 + kProg * 0.24).toFixed(3)})`;
+  });
+
+  const bProg = springEase((sinceSwitch - 0.14) / 0.68);
+  banner.style.opacity = `${Math.max(0, Math.min(1, (sinceSwitch - 0.08) / 0.26)).toFixed(3)}`;
+  banner.style.transform = `translateY(${((1 - bProg) * 38).toFixed(2)}px) scale(${(0.90 + bProg * 0.10).toFixed(3)})`;
 
   const cards = itemsGrid.querySelectorAll('.item-card');
   cards.forEach((card, i) => {
-    const cDelay = 0.08 + i * 0.11;
+    const cDelay = 0.24 + i * 0.14;
     const cProg = springEase((sinceSwitch - cDelay) / 0.72);
-    const op = Math.max(0, Math.min(1, (sinceSwitch - cDelay + 0.06) / 0.24));
+    const op = Math.max(0, Math.min(1, (sinceSwitch - cDelay + 0.04) / 0.26));
     card.style.opacity = `${op.toFixed(3)}`;
-    card.style.transform = `translateY(${((1 - cProg) * 34).toFixed(2)}px) scale(${(0.9 + cProg * 0.1).toFixed(3)})`;
+    card.style.transform = `translateY(${((1 - cProg) * 52).toFixed(2)}px) scale(${(0.84 + cProg * 0.16).toFixed(3)})`;
 
     const img = card.querySelector('.item-img');
     if (img) {
@@ -300,6 +308,19 @@ function tick(now) {
 
   requestAnimationFrame(tick);
 }
+
+window.__restartEntrance = () => {
+  const now = performance.now();
+  entranceStart = now;
+  lastSwitchTime = now;
+  prevTs = now;
+  drip.x = COL_XS[1];
+  drip.targetX = COL_XS[1];
+  drip.vx = 0;
+  drip.depth = 4;
+  drip.vd = 0;
+  drip.wavePhase = 0;
+};
 
 setTheme('baby', true);
 requestAnimationFrame(tick);
